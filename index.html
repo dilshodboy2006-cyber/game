@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kvadratni Tut O'yini</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f0f4f8;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            color: #333;
+        }
+        .info {
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+        #game-area {
+            width: 400px;
+            height: 400px;
+            background-color: #ffffff;
+            border: 3px solid #333;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        #target {
+            width: 40px;
+            height: 40px;
+            background-color: #e74c3c;
+            position: absolute;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: all 0.1s ease;
+        }
+        button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #2ecc71;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #27ae60;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Kvadratni Tut!</h1>
+    <div class="info">
+        Ochko: <span id="score">0</span> | Vaqt: <span id="time">30</span>s
+    </div>
+
+    <div id="game-area">
+        <div id="target" style="display: none;"></div>
+    </div>
+
+    <button id="start-btn" onclick="startGame()">O'yinni boshlash</button>
+
+    <script>
+        let score = 0;
+        let timeLeft = 30;
+        let gameInterval;
+        let isPlaying = false;
+
+        const scoreDisplay = document.getElementById('score');
+        const timeDisplay = document.getElementById('time');
+        const target = document.getElementById('target');
+        const gameArea = document.getElementById('game-area');
+        const startBtn = document.getElementById('start-btn');
+
+        // Kvadratni tasodifiy joyga ko'chirish funksiyasi
+        function moveTarget() {
+            const maxX = gameArea.clientWidth - target.clientWidth;
+            const maxY = gameArea.clientHeight - target.clientHeight;
+
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+
+            target.style.left = randomX + 'px';
+            target.style.top = randomY + 'px';
+        }
+
+        // Kvadrat ustiga bosilganda ishlaydigan funksiya
+        target.addEventListener('click', () => {
+            if (!isPlaying) return;
+            score++;
+            scoreDisplay.textContent = score;
+            moveTarget();
+        });
+
+        // O'yinni boshlash funksiyasi
+        function startGame() {
+            if (isPlaying) return;
+            
+            isPlaying = true;
+            score = 0;
+            timeLeft = 30;
+            scoreDisplay.textContent = score;
+            timeDisplay.textContent = timeLeft;
+            startBtn.style.display = 'none';
+            target.style.display = 'block';
+
+            moveTarget();
+
+            // Har 1 soniyada vaqtni kamaytirish
+            gameInterval = setInterval(() => {
+                timeLeft--;
+                timeDisplay.textContent = timeLeft;
+
+                if (timeLeft <= 0) {
+                    endGame();
+                }
+            }, 1000);
+        }
+
+        // O'yinni tugatish funksiyasi
+        function endGame() {
+            isPlaying = false;
+            clearInterval(gameInterval);
+            target.style.display = 'none';
+            startBtn.style.display = 'inline-block';
+            startBtn.textContent = "Qayta o'ynash";
+            alert("O'yin tugadi! Sizning ochkoingiz: " + score);
+        }
+    </script>
+
+</body>
+</html>
